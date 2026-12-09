@@ -1,4 +1,4 @@
-name: Update Google Scholar stats
+name: Update Google Scholar and ORCID stats
 
 on:
   schedule:
@@ -17,10 +17,11 @@ jobs:
         with:
           python-version: "3.12"
       - run: python scripts/update_scholar_stats.py
+      - run: python scripts/update_orcid_reviews.py
       - name: Commit if changed
         run: |
           if git diff --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Update Google Scholar stats"
+          git commit -am "Update Google Scholar and ORCID stats"
           git push
