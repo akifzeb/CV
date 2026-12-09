@@ -2,8 +2,8 @@
 
 Reads citations, h-index and i10-index (All column) from the public Scholar
 profile and rewrites the matching stat tiles and the date in the stats note.
-Citations are shown rounded down to the nearest 500 with a "+" (3,672 shows
-as 3,500+). If Scholar blocks the request or the page layout changes, the
+Citations are shown rounded down to the nearest 100 with a "+" (3,672 shows
+as 3,600+). If Scholar blocks the request or the page layout changes, the
 script exits without touching the file.
 """
 import datetime
@@ -49,7 +49,7 @@ def main():
     cites, h, i10 = stats
     print(f"Scholar: citations={cites} h-index={h} i10-index={i10}")
 
-    shown = f"{(cites // 500) * 500:,}+"
+    shown = f"{(cites // 100) * 100:,}+"
     page = open(PAGE, encoding="utf-8").read()
     new = page
     new = re.sub(r'(<div class="tile"><b>)[^<]*(</b><span>Citations</span>)',
